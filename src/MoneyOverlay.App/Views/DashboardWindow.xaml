@@ -833,10 +833,10 @@
                                                                         <TextBlock Text="{Binding WindowLabel}" FontSize="11.5" FontWeight="SemiBold" Foreground="#38BDF8" VerticalAlignment="Center" />
                                                                         <TextBlock Grid.Column="1" Text="{Binding RangeText}" FontSize="11" Foreground="{StaticResource DbTextSecondary}" Style="{StaticResource TabularText}" VerticalAlignment="Center" />
                                                                         <TextBlock Grid.Column="2" FontSize="11" Foreground="#34D399" Style="{StaticResource TabularText}" VerticalAlignment="Center">
-                                                                            <Run Text="Compra: " /><Run Text="{Binding BuyTriggerDisplay}" FontWeight="SemiBold" /><Run Text=" (" /><Run Text="{Binding BuyDistanceText}" /><Run Text=")" />
+                                                                            <Run Text="Compra: " /><Run Text="{Binding BuyTriggerDisplay, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" (" /><Run Text="{Binding BuyDistanceText, Mode=OneWay}" /><Run Text=")" />
                                                                         </TextBlock>
                                                                         <TextBlock Grid.Column="3" FontSize="11" Foreground="#FB7185" Style="{StaticResource TabularText}" VerticalAlignment="Center">
-                                                                            <Run Text="Venta: " /><Run Text="{Binding SellTriggerDisplay}" FontWeight="SemiBold" /><Run Text=" (" /><Run Text="{Binding SellDistanceText}" /><Run Text=")" />
+                                                                            <Run Text="Venta: " /><Run Text="{Binding SellTriggerDisplay, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" (" /><Run Text="{Binding SellDistanceText, Mode=OneWay}" /><Run Text=")" />
                                                                         </TextBlock>
                                                                         <Border Grid.Column="4" Background="{Binding ZoneBgBrush}" CornerRadius="5" Padding="7,2">
                                                                             <TextBlock Text="{Binding ZoneBadgeText}" FontSize="9.5" FontWeight="Bold" Foreground="{Binding ZoneBrush}" />
