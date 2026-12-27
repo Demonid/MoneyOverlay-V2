@@ -3,7 +3,10 @@ using System.Media;
 
 namespace MoneyOverlay.App.Audio;
 
-public sealed record AlarmSoundOption(string Id, string DisplayName, string Description);
+public sealed record AlarmSoundOption(string Id, string DisplayName, string Description)
+{
+    public override string ToString() => DisplayName;
+}
 
 /// <summary>
 /// In-memory 44.1 kHz 16-bit mono PCM WAV synthesizer for trading alarms.

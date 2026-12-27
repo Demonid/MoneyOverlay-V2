@@ -11,9 +11,9 @@
     <SolidColorBrush x:Key="HudBorderBrush" Color="#5922D3EE" />
     <SolidColorBrush x:Key="HudAccentBrush" Color="#22D3EE" />
     <SolidColorBrush x:Key="HudAccentSoftBrush" Color="#2922D3EE" />
-    <SolidColorBrush x:Key="HudTextPrimaryBrush" Color="#ECFEFF" />
-    <SolidColorBrush x:Key="HudTextSecondaryBrush" Color="#67E8F9" />
-    <SolidColorBrush x:Key="HudTextMutedBrush" Color="#3889A8" />
+    <SolidColorBrush x:Key="HudTextPrimaryBrush" Color="#F0FDFF" />
+    <SolidColorBrush x:Key="HudTextSecondaryBrush" Color="#A5F3FC" />
+    <SolidColorBrush x:Key="HudTextMutedBrush" Color="#67E8F9" />
     <Color x:Key="HudShadowColor">#B5001324</Color>
 
     <LinearGradientBrush x:Key="HudSpecularBorderBrush" StartPoint="0,0" EndPoint="1,1">

@@ -2,24 +2,24 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- Obsidian: smoked dark Fluent glass with crisp specular highlight -->
-    <SolidColorBrush x:Key="HudSurfaceBrush" Color="#D90F1219" />
-    <SolidColorBrush x:Key="HudPillSurfaceBrush" Color="#E30D1017" />
-    <SolidColorBrush x:Key="HudTileSurfaceBrush" Color="#12FFFFFF" />
-    <SolidColorBrush x:Key="HudTileHoverBrush" Color="#20FFFFFF" />
-    <SolidColorBrush x:Key="HudHeaderSurfaceBrush" Color="#0DFFFFFF" />
-    <SolidColorBrush x:Key="HudDividerBrush" Color="#1CFFFFFF" />
-    <SolidColorBrush x:Key="HudBorderBrush" Color="#2EFFFFFF" />
+    <SolidColorBrush x:Key="HudSurfaceBrush" Color="#E80D121D" />
+    <SolidColorBrush x:Key="HudPillSurfaceBrush" Color="#EE0C111C" />
+    <SolidColorBrush x:Key="HudTileSurfaceBrush" Color="#1AFFFFFF" />
+    <SolidColorBrush x:Key="HudTileHoverBrush" Color="#26FFFFFF" />
+    <SolidColorBrush x:Key="HudHeaderSurfaceBrush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="HudDividerBrush" Color="#26FFFFFF" />
+    <SolidColorBrush x:Key="HudBorderBrush" Color="#33FFFFFF" />
     <SolidColorBrush x:Key="HudAccentBrush" Color="#38BDF8" />
-    <SolidColorBrush x:Key="HudAccentSoftBrush" Color="#2638BDF8" />
-    <SolidColorBrush x:Key="HudTextPrimaryBrush" Color="#F8FAFC" />
-    <SolidColorBrush x:Key="HudTextSecondaryBrush" Color="#94A3B8" />
-    <SolidColorBrush x:Key="HudTextMutedBrush" Color="#64748B" />
-    <Color x:Key="HudShadowColor">#B0000000</Color>
+    <SolidColorBrush x:Key="HudAccentSoftBrush" Color="#2B38BDF8" />
+    <SolidColorBrush x:Key="HudTextPrimaryBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="HudTextSecondaryBrush" Color="#CBD5E1" />
+    <SolidColorBrush x:Key="HudTextMutedBrush" Color="#94A3B8" />
+    <Color x:Key="HudShadowColor">#B8000000</Color>
 
     <LinearGradientBrush x:Key="HudSpecularBorderBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#4DFFFFFF" Offset="0.0" />
-        <GradientStop Color="#1F94A3B8" Offset="0.45" />
-        <GradientStop Color="#0DFFFFFF" Offset="1.0" />
+        <GradientStop Color="#59FFFFFF" Offset="0.0" />
+        <GradientStop Color="#2694A3B8" Offset="0.45" />
+        <GradientStop Color="#14FFFFFF" Offset="1.0" />
     </LinearGradientBrush>
 
     <SolidColorBrush x:Key="PositiveTextBrush" Color="#34D399" />

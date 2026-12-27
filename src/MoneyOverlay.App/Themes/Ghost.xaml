@@ -2,8 +2,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- Ghost: minimal translucent smoked veil for distraction-free focus -->
-    <SolidColorBrush x:Key="HudSurfaceBrush" Color="#730F172A" />
-    <SolidColorBrush x:Key="HudPillSurfaceBrush" Color="#8C0F172A" />
+    <SolidColorBrush x:Key="HudSurfaceBrush" Color="#9E0B111C" />
+    <SolidColorBrush x:Key="HudPillSurfaceBrush" Color="#B30B111C" />
     <SolidColorBrush x:Key="HudTileSurfaceBrush" Color="#0DFFFFFF" />
     <SolidColorBrush x:Key="HudTileHoverBrush" Color="#1CFFFFFF" />
     <SolidColorBrush x:Key="HudHeaderSurfaceBrush" Color="#08FFFFFF" />
@@ -11,9 +11,9 @@
     <SolidColorBrush x:Key="HudBorderBrush" Color="#1FFFFFFF" />
     <SolidColorBrush x:Key="HudAccentBrush" Color="#CBD5E1" />
     <SolidColorBrush x:Key="HudAccentSoftBrush" Color="#1AFFFFFF" />
-    <SolidColorBrush x:Key="HudTextPrimaryBrush" Color="#F1F5F9" />
-    <SolidColorBrush x:Key="HudTextSecondaryBrush" Color="#CBD5E1" />
-    <SolidColorBrush x:Key="HudTextMutedBrush" Color="#94A3B8" />
+    <SolidColorBrush x:Key="HudTextPrimaryBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="HudTextSecondaryBrush" Color="#E2E8F0" />
+    <SolidColorBrush x:Key="HudTextMutedBrush" Color="#CBD5E1" />
     <Color x:Key="HudShadowColor">#55000000</Color>
 
     <LinearGradientBrush x:Key="HudSpecularBorderBrush" StartPoint="0,0" EndPoint="0,1">

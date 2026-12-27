@@ -18,19 +18,19 @@
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
 
-        <!-- Palette -->
-        <SolidColorBrush x:Key="DbBgBrush" Color="#F20B1018" />
-        <SolidColorBrush x:Key="DbSidebarBrush" Color="#CC080C12" />
-        <SolidColorBrush x:Key="DbHeaderBrush" Color="#CC0D131E" />
-        <SolidColorBrush x:Key="DbCardBrush" Color="#B8131A26" />
-        <SolidColorBrush x:Key="DbCardBorderBrush" Color="#1FFFFFFF" />
+        <!-- Palette (high-contrast dark Fluent) -->
+        <SolidColorBrush x:Key="DbBgBrush" Color="#FF0B1018" />
+        <SolidColorBrush x:Key="DbSidebarBrush" Color="#FF080C14" />
+        <SolidColorBrush x:Key="DbHeaderBrush" Color="#FF0E1522" />
+        <SolidColorBrush x:Key="DbCardBrush" Color="#FF131C2B" />
+        <SolidColorBrush x:Key="DbCardBorderBrush" Color="#2CFFFFFF" />
         <SolidColorBrush x:Key="DbAccentBrush" Color="#38BDF8" />
         <SolidColorBrush x:Key="DbAccentSoftBrush" Color="#2438BDF8" />
         <SolidColorBrush x:Key="DbGreenBrush" Color="#34D399" />
         <SolidColorBrush x:Key="DbRedBrush" Color="#EF4444" />
         <SolidColorBrush x:Key="DbTextPrimary" Color="#F8FAFC" />
-        <SolidColorBrush x:Key="DbTextSecondary" Color="#94A3B8" />
-        <SolidColorBrush x:Key="DbTextMuted" Color="#64748B" />
+        <SolidColorBrush x:Key="DbTextSecondary" Color="#CBD5E1" />
+        <SolidColorBrush x:Key="DbTextMuted" Color="#94A3B8" />
 
         <ObjectDataProvider x:Key="ProviderKinds" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
             <ObjectDataProvider.MethodParameters>
@@ -55,7 +55,59 @@
 
         <!-- Tabular numeral text -->
         <Style x:Key="TabularText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource DbTextPrimary}" />
             <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+        </Style>
+
+        <!-- Dark Fluent Slider -->
+        <Style TargetType="Slider">
+            <Setter Property="Foreground" Value="#38BDF8" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid VerticalAlignment="Center" Background="Transparent">
+                            <Border Height="4" CornerRadius="2" Background="#334155" VerticalAlignment="Center" />
+                            <Track x:Name="PART_Track" VerticalAlignment="Center">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.DecreaseLarge}">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="4" CornerRadius="2" Background="#38BDF8" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.IncreaseLarge}">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="4" Background="Transparent" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="16" Height="16" Cursor="Hand">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Ellipse x:Name="ThumbDot" Fill="#F8FAFC" Stroke="#38BDF8" StrokeThickness="2.5" />
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ThumbDot" Property="Fill" Value="#E0F2FE" />
+                                                        <Setter TargetName="ThumbDot" Property="Stroke" Value="#7DD3FC" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <!-- Dark primary button -->
@@ -160,37 +212,75 @@
             </Setter>
         </Style>
 
-        <!-- Dark ComboBox -->
+        <!-- Dark ComboBox (canonical WPF template: ContentPresenter outside ToggleButton so DisplayMemberPath & Foreground work properly) -->
         <Style x:Key="DarkComboBox" TargetType="ComboBox">
-            <Setter Property="Background" Value="#0F172A" />
+            <Setter Property="Background" Value="#FF111827" />
             <Setter Property="Foreground" Value="#F8FAFC" />
-            <Setter Property="BorderBrush" Value="#2DFFFFFF" />
+            <Setter Property="BorderBrush" Value="#38FFFFFF" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="Padding" Value="11,7" />
             <Setter Property="FontSize" Value="12.5" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ComboBox">
                         <Grid>
-                            <ToggleButton IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                            <ToggleButton x:Name="ToggleButton"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                                           Focusable="False"
-                                          ClickMode="Press">
+                                          ClickMode="Press"
+                                          Cursor="Hand">
                                 <ToggleButton.Template>
                                     <ControlTemplate TargetType="ToggleButton">
-                                        <Border Background="#0F172A" BorderBrush="#2DFFFFFF" BorderThickness="1" CornerRadius="8" Padding="10,7">
-                                            <Grid>
-                                                <ContentPresenter Content="{Binding SelectionBoxItem, RelativeSource={RelativeSource AncestorType=ComboBox}}"
-                                                                  ContentTemplate="{Binding SelectionBoxItemTemplate, RelativeSource={RelativeSource AncestorType=ComboBox}}"
-                                                                  VerticalAlignment="Center"
-                                                                  Margin="0,0,18,0" />
-                                                <TextBlock Text="▾" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#94A3B8" FontSize="11" />
-                                            </Grid>
+                                        <Border x:Name="Chrome"
+                                                Background="#FF111827"
+                                                BorderBrush="#38FFFFFF"
+                                                BorderThickness="1"
+                                                CornerRadius="8"
+                                                MinHeight="34">
+                                            <TextBlock Text="▾"
+                                                       HorizontalAlignment="Right"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,11,0"
+                                                       Foreground="#CBD5E1"
+                                                       FontSize="11" />
                                         </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#38BDF8" />
+                                                <Setter TargetName="Chrome" Property="Background" Value="#FF162033" />
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#38BDF8" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
                                     </ControlTemplate>
                                 </ToggleButton.Template>
                             </ToggleButton>
-                            <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False">
-                                <Border Background="#F20F172A" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="8" Margin="0,4,0,0" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="260">
+
+                            <ContentPresenter x:Name="ContentSite"
+                                              IsHitTestVisible="False"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                              Margin="11,7,28,7"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"
+                                              TextElement.Foreground="#F8FAFC" />
+
+                            <Popup x:Name="Popup"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   Placement="Bottom"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Slide">
+                                <Border Background="#FF0F172A"
+                                        BorderBrush="#40FFFFFF"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Margin="0,4,0,0"
+                                        MinWidth="{TemplateBinding ActualWidth}"
+                                        MaxHeight="260">
                                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                                         <ItemsPresenter />
                                     </ScrollViewer>
@@ -203,20 +293,24 @@
             <Setter Property="ItemContainerStyle">
                 <Setter.Value>
                     <Style TargetType="ComboBoxItem">
-                        <Setter Property="Foreground" Value="#E2E8F0" />
+                        <Setter Property="Foreground" Value="#F8FAFC" />
+                        <Setter Property="Background" Value="Transparent" />
                         <Setter Property="Padding" Value="10,7" />
+                        <Setter Property="Cursor" Value="Hand" />
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="ComboBoxItem">
                                     <Border x:Name="Bd" Background="Transparent" Padding="{TemplateBinding Padding}" CornerRadius="5" Margin="3,1">
-                                        <ContentPresenter />
+                                        <ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}" />
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsHighlighted" Value="True">
-                                            <Setter TargetName="Bd" Property="Background" Value="#2A38BDF8" />
+                                            <Setter TargetName="Bd" Property="Background" Value="#3038BDF8" />
+                                            <Setter Property="Foreground" Value="#FFFFFF" />
                                         </Trigger>
                                         <Trigger Property="IsSelected" Value="True">
-                                            <Setter TargetName="Bd" Property="Background" Value="#3838BDF8" />
+                                            <Setter TargetName="Bd" Property="Background" Value="#4238BDF8" />
+                                            <Setter Property="Foreground" Value="#FFFFFF" />
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
@@ -463,11 +557,15 @@
             <TabControl Grid.Column="1"
                         SelectedIndex="{Binding SelectedTabIndex}"
                         Background="Transparent"
+                        Foreground="{StaticResource DbTextPrimary}"
+                        TextElement.Foreground="{StaticResource DbTextPrimary}"
                         BorderThickness="0"
                         Padding="0">
                 <TabControl.ItemContainerStyle>
                     <Style TargetType="TabItem">
                         <Setter Property="Visibility" Value="Collapsed" />
+                        <Setter Property="Foreground" Value="{StaticResource DbTextPrimary}" />
+                        <Setter Property="TextElement.Foreground" Value="{StaticResource DbTextPrimary}" />
                     </Style>
                 </TabControl.ItemContainerStyle>
 
@@ -780,17 +878,24 @@
                                             <DataTemplate>
                                                 <ToggleButton Content="{Binding Label}"
                                                               IsChecked="{Binding IsMonitored, Mode=TwoWay}"
+                                                              Foreground="#CBD5E1"
                                                               Margin="0,0,7,7"
                                                               Cursor="Hand">
                                                     <ToggleButton.Template>
                                                         <ControlTemplate TargetType="ToggleButton">
-                                                            <Border x:Name="Bd" Background="#12FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="999" Padding="12,5">
-                                                                <ContentPresenter VerticalAlignment="Center" />
+                                                            <Border x:Name="Bd" Background="#16FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="999" Padding="12,5">
+                                                                <ContentPresenter VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" />
                                                             </Border>
                                                             <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="Bd" Property="Background" Value="#24FFFFFF" />
+                                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#50FFFFFF" />
+                                                                    <Setter Property="Foreground" Value="#FFFFFF" />
+                                                                </Trigger>
                                                                 <Trigger Property="IsChecked" Value="True">
-                                                                    <Setter TargetName="Bd" Property="Background" Value="#2A38BDF8" />
+                                                                    <Setter TargetName="Bd" Property="Background" Value="#3038BDF8" />
                                                                     <Setter TargetName="Bd" Property="BorderBrush" Value="#38BDF8" />
+                                                                    <Setter Property="Foreground" Value="#FFFFFF" />
                                                                 </Trigger>
                                                             </ControlTemplate.Triggers>
                                                         </ControlTemplate>
@@ -945,17 +1050,23 @@
                                                         CommandParameter="{Binding Mode}">
                                                     <Button.Template>
                                                         <ControlTemplate TargetType="Button">
-                                                            <Border Background="#12FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1.5" CornerRadius="12" Padding="14,12">
+                                                            <Border x:Name="CardBd" Background="#16FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1.5" CornerRadius="12" Padding="14,12">
                                                                 <StackPanel>
                                                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                                                                         <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="Bold" Foreground="#F8FAFC" />
-                                                                        <Border Background="#2438BDF8" CornerRadius="5" Padding="6,1.5" Margin="8,0,0,0">
-                                                                            <TextBlock Text="{Binding Badge}" FontSize="9.5" FontWeight="Bold" Foreground="#38BDF8" />
+                                                                        <Border Background="#2B38BDF8" CornerRadius="5" Padding="6,1.5" Margin="8,0,0,0">
+                                                                            <TextBlock Text="{Binding Badge}" FontSize="9.5" FontWeight="Bold" Foreground="#7DD3FC" />
                                                                         </Border>
                                                                     </StackPanel>
-                                                                    <TextBlock Text="{Binding Description}" FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" />
+                                                                    <TextBlock Text="{Binding Description}" FontSize="11.5" Foreground="#CBD5E1" TextWrapping="Wrap" />
                                                                 </StackPanel>
                                                             </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="CardBd" Property="Background" Value="#24FFFFFF" />
+                                                                    <Setter TargetName="CardBd" Property="BorderBrush" Value="#38BDF8" />
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
                                                         </ControlTemplate>
                                                     </Button.Template>
                                                 </Button>
@@ -997,12 +1108,18 @@
                                                         CommandParameter="{Binding Theme}">
                                                     <Button.Template>
                                                         <ControlTemplate TargetType="Button">
-                                                            <Border Background="{Binding SwatchHex}" BorderBrush="{Binding BorderHex}" BorderThickness="1.5" CornerRadius="10" Padding="10,14">
+                                                            <Border x:Name="ThemeBd" Background="{Binding SwatchHex}" BorderBrush="{Binding BorderHex}" BorderThickness="1.5" CornerRadius="10" Padding="10,14">
                                                                 <StackPanel HorizontalAlignment="Center">
                                                                     <Ellipse Width="18" Height="18" Fill="{Binding AccentHex}" Margin="0,0,0,6" />
                                                                     <TextBlock Text="{Binding Title}" FontSize="12" FontWeight="SemiBold" Foreground="#F8FAFC" />
                                                                 </StackPanel>
                                                             </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="ThemeBd" Property="BorderBrush" Value="#38BDF8" />
+                                                                    <Setter TargetName="ThemeBd" Property="BorderThickness" Value="2" />
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
                                                         </ControlTemplate>
                                                     </Button.Template>
                                                 </Button>
@@ -1249,7 +1366,7 @@
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center">
                 <StackPanel>
-                    <TextBlock Text="¿Restablecer configuración?" FontSize="17" FontWeight="Bold" Margin="0,0,0,8" />
+                    <TextBlock Text="¿Restablecer configuración?" FontSize="17" FontWeight="Bold" Foreground="{StaticResource DbTextPrimary}" Margin="0,0,0,8" />
                     <TextBlock Text="Se restaurarán los activos, tema, posición, alarmas y radar a los valores predeterminados de Money Overlay V2. Esta acción sobrescribirá config.json."
                                FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,0,0,20" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

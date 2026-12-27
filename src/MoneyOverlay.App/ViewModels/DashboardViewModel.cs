@@ -273,8 +273,14 @@ public sealed class DashboardHistoryRowViewModel
 
 public sealed record LayoutOptionCard(OverlayLayoutMode Mode, string Title, string Badge, string Description);
 public sealed record ThemeOptionCard(OverlayTheme Theme, string Title, string SwatchHex, string BorderHex, string AccentHex);
-public sealed record PepeFormatOption(PepeFormatMode Mode, string Label);
-public sealed record AssetPickerItem(string Id, string Display);
+public sealed record PepeFormatOption(PepeFormatMode Mode, string Label)
+{
+    public override string ToString() => Label;
+}
+public sealed record AssetPickerItem(string Id, string Display)
+{
+    public override string ToString() => Display;
+}
 
 public sealed partial class DashboardViewModel : ObservableObject
 {

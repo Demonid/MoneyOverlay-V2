@@ -66,7 +66,7 @@ public sealed class OverlayConfig
     public string? MonitorDeviceName { get; set; }
     public bool AutoFadeOnMouseHover { get; set; }
     public double HoverFadeOpacity { get; set; } = 0.14;
-    public bool AutoPeekOnEdgeHover { get; set; } = true;
+    public bool AutoPeekOnEdgeHover { get; set; } = false;
     public int IntervalSeconds { get; set; } = 10;
     public bool StartWithWindows { get; set; }
     public uint HideHotkeyModifiers { get; set; } = 0x0002 | 0x0001; // MOD_CONTROL | MOD_ALT
